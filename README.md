@@ -2,6 +2,8 @@
 
 A learning game for a child of about three. Pip the chick hatches from an egg and asks for everything out loud, in English or Danish. It is drawn in tiles with [Relief](https://github.com/captainDuckay/relief).
 
+Play it at [captains-chest.com/relief/pip](https://captains-chest.com/relief/pip/).
+
 There are 144 levels in twelve lands: words, shapes, counting, colours, sizes, memory, patterns, puzzles, sounds, first writing, tidying up, and a party with all of it. Every level is an egg that hatches when it is done.
 
 - Nothing needs reading, and nothing can be lost.
@@ -52,3 +54,16 @@ npx ng build                      # production build
 ```ini
 //npm.pkg.github.com/:_authToken=YOUR_TOKEN
 ```
+
+## Hosting
+
+When the checks pass, CI deploys the build to the Cloudflare Pages project `relief-pip`. Every branch gets a preview at `<branch>.relief-pip.pages.dev/relief/pip/`. On `main`, the proxy Worker in [`deploy/proxy`](deploy/proxy) serves the production deployment at [captains-chest.com/relief/pip](https://captains-chest.com/relief/pip/). Its route is more specific than the one of [Relief](https://github.com/captainDuckay/relief) at `/relief`, so it wins.
+
+It needs what Relief needs in the settings of the repository:
+
+- Variable `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID. Without it, deployment is skipped.
+- Secret `CLOUDFLARE_API_TOKEN`: an API token with **Account › Cloudflare Pages: Edit**, **Account › Workers Scripts: Edit** and **Zone › Workers Routes: Edit** on `captains-chest.com`.
+
+## Licence
+
+[MIT](LICENSE)
