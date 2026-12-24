@@ -1,0 +1,16 @@
+.screen {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.line {
+  --rl-pitch: 3;
+  margin: 0;
+  padding-bottom: calc(var(--rl-u) * 8);
+  line-height: 0;
+}
+
+@media (max-width: 640px), (max-height: 520px) {
+  .line {
+    --rl-pitch: 2;
+  }
+}

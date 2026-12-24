@@ -1,0 +1,45 @@
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--rl-u) * 9);
+}
+
+.choice,
+.sure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--rl-u) * 5);
+}
+
+.nap {
+  display: grid;
+  gap: calc(var(--rl-u) * 5);
+}
+
+.lands {
+  display: grid;
+  gap: calc(var(--rl-u) * 4);
+  margin: 0;
+}
+
+.land {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--rl-u) * 2) calc(var(--rl-u) * 5);
+}
+
+dt {
+  flex: 0 0 calc(var(--rl-u) * 70);
+}
+
+dd {
+  margin: 0;
+}
+
+@media (max-width: 640px), (max-height: 520px) {
+  .sunny {
+    --rl-pitch: 2;
+  }
+}

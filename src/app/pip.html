@@ -1,0 +1,32 @@
+@let screen = _screen();
+@switch (screen.name) {
+  @case ('start') {
+    <app-start (started)="_goHome()" />
+  }
+  @case ('home') {
+    <app-home (chosen)="_visit($event)" (grownUps)="_isAskingGrownUps.set(true)" />
+  }
+  @case ('land') {
+    <app-land [land]="screen.land" (chosen)="_play(screen.land, $event)" (left)="_goHome()" />
+  }
+  @case ('level') {
+    <app-level
+      [land]="screen.land"
+      [number]="screen.level"
+      (finished)="_finish(screen.land, screen.level)"
+      (left)="_visit(screen.land)"
+    />
+  }
+  @case ('hatch') {
+    <app-hatch
+      [land]="screen.land"
+      [number]="screen.level"
+      (next)="_playNext(screen.land, screen.level)"
+      (left)="_visit(screen.land)"
+    />
+  }
+  @case ('nap') {
+    <app-nap (woken)="_wake()" />
+  }
+}
+<app-grown-ups [(open)]="_isAskingGrownUps" />

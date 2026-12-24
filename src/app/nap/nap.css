@@ -1,0 +1,16 @@
+.screen {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.waking {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--rl-u) * 8);
+  padding-bottom: calc(var(--rl-u) * 8);
+}
+
+p {
+  width: 100%;
+  margin: 0;
+  line-height: 0;
+}

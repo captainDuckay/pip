@@ -1,0 +1,26 @@
+<div class="space" [appFit]="_layouts()" #fit="appFit">
+  @let layout = fit.layout();
+  <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    <app-cut-out
+      class="at"
+      role="img"
+      [attr.aria-label]="_progress()"
+      [style.--x]="layout.places[0].x"
+      [style.--y]="layout.places[0].y"
+      [print]="_tune()"
+    />
+    @for (singer of _singers(); track $index) {
+      @let place = layout.places[$index + 1];
+      <button
+        app-sticker
+        class="at"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="singer.print"
+        [label]="singer.label"
+        [act]="singer.act"
+        (appTap)="_play($index)"
+      ></button>
+    }
+  </div>
+</div>

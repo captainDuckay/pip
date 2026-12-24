@@ -1,0 +1,17 @@
+/* The game's planes are lighter than Deep and have more colour than Pale, so
+   the ink multiplies strongly and each land still has a hue a child can name. */
+.sunny {
+  --rl-l-top: 0.85;
+  --rl-l-bottom: 0.75;
+  --rl-chroma-scale: 1;
+}
+
+/* Night has less light, so its ink is darker to be read as easily. */
+.dusk {
+  --rl-l-top: 0.66;
+  --rl-l-bottom: 0.52;
+  --rl-chroma-scale: 1;
+  --rl-ink-tone: #2e2e2e;
+  --rl-ink-highlight: #424242;
+  --rl-ink-lowlight: #242424;
+}

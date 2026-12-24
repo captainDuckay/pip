@@ -1,0 +1,31 @@
+<div class="space" [appFit]="_layouts()" #fit="appFit">
+  @let layout = fit.layout();
+  <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    @let friend = _friend();
+    @let den = _friendPlace(layout.places);
+    <app-cut-out
+      class="at"
+      role="img"
+      [class.waiting]="!friend.isSeen"
+      [attr.aria-label]="friend.label"
+      [style.--x]="den.x"
+      [style.--y]="den.y"
+      [print]="friend.print"
+      [act]="friend.act"
+    />
+    @for (bucket of _buckets(); track $index) {
+      @let place = _bucketPlace(layout.places, $index);
+      <button
+        app-sticker
+        class="at bucket"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="bucket.print"
+        [label]="bucket.label"
+        [act]="bucket.act"
+        [disabled]="bucket.isOut"
+        (appTap)="_look($index)"
+      ></button>
+    }
+  </div>
+</div>

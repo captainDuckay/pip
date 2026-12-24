@@ -1,0 +1,18 @@
+<div class="space" [appFit]="_layouts()" #fit="appFit">
+  @let layout = fit.layout();
+  <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    @for (card of _cards(); track $index) {
+      @let place = layout.places[$index];
+      <button
+        app-sticker
+        class="at"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="card.print"
+        [label]="card.label"
+        [act]="card.act"
+        (appTap)="_turn($index)"
+      ></button>
+    }
+  </div>
+</div>

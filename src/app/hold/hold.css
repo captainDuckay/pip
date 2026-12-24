@@ -1,0 +1,14 @@
+:host {
+  all: unset;
+  display: block;
+  flex: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:host(:focus-visible) {
+  outline: calc(var(--rl-u) * 1) solid var(--rl-text-on-paper);
+  outline-offset: calc(var(--rl-u) * 2);
+}

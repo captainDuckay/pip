@@ -1,0 +1,46 @@
+<rl-surface class="screen" [class]="land().dusk ? 'dusk' : 'sunny'" tone="pale" [hue]="land().hue">
+  <header class="top rl-plane">
+    <button
+      rl-icon-button
+      icon="arrow-left"
+      variant="outlined"
+      [label]="_labels().back"
+      (click)="left.emit()"
+    ></button>
+    <app-says />
+  </header>
+  <main class="game">
+    @for (play of _rounds(); track play.index) {
+      @let round = play.round;
+      @switch (round.kind) {
+        @case ('choose') {
+          <app-choose [round]="round" [hint]="_hint()" (solved)="_solve()" (missed)="_miss()" />
+        }
+        @case ('place') {
+          <app-place [round]="round" [hint]="_hint()" (solved)="_solve()" (missed)="_miss()" />
+        }
+        @case ('feed') {
+          <app-feed [round]="round" [hint]="_hint()" (solved)="_solve()" (missed)="_miss()" />
+        }
+        @case ('pairs') {
+          <app-pairs [round]="round" [hint]="_hint()" (solved)="_solve()" (missed)="_miss()" />
+        }
+        @case ('hide') {
+          <app-hide [round]="round" [hint]="_hint()" (solved)="_solve()" (missed)="_miss()" />
+        }
+        @case ('mix') {
+          <app-mix [round]="round" [hint]="_hint()" (solved)="_solve()" (missed)="_miss()" />
+        }
+        @case ('echo') {
+          <app-echo [round]="round" [hint]="_hint()" (solved)="_solve()" (missed)="_miss()" />
+        }
+        @case ('trace') {
+          <app-trace [round]="round" [hint]="_hint()" (solved)="_solve()" (missed)="_miss()" />
+        }
+      }
+    }
+  </main>
+  <footer class="steps rl-plane">
+    <app-cut-out role="img" [attr.aria-label]="_progress()" [print]="_steps()" />
+  </footer>
+</rl-surface>

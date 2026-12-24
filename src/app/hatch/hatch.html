@@ -1,0 +1,41 @@
+<rl-surface class="screen" [class]="land().dusk ? 'dusk' : 'sunny'" tone="pale" [hue]="land().hue">
+  @if (_isHatched()) {
+    <app-confetti />
+  }
+  <header class="top rl-plane">
+    <button
+      rl-icon-button
+      icon="arrow-left"
+      variant="outlined"
+      [label]="_labels().back"
+      (click)="left.emit()"
+    ></button>
+    <app-says />
+  </header>
+  <main class="stage">
+    <app-nest [inside]="_inside()" [label]="_name()" (hatched)="_hatch()" (poked)="_poke()" />
+    @if (_isHatched()) {
+      <div class="next">
+        @if (_hasNext()) {
+          <button
+            app-sticker
+            act="hint"
+            colour="green"
+            [print]="_go"
+            [label]="_labels().next"
+            (appTap)="next.emit()"
+          ></button>
+        } @else {
+          <button
+            app-sticker
+            act="hint"
+            colour="green"
+            [print]="_go"
+            [label]="_labels().back"
+            (appTap)="left.emit()"
+          ></button>
+        }
+      </div>
+    }
+  </main>
+</rl-surface>

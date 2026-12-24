@@ -1,0 +1,29 @@
+:host {
+  all: unset;
+  position: relative;
+  display: block;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Room for a finger that lands beside the picture. */
+:host::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--rl-u) * -4);
+}
+
+:host(:active) {
+  --rl-press: 1;
+}
+
+:host(:disabled) {
+  cursor: default;
+}
+
+:host(:focus-visible) {
+  outline: calc(var(--rl-u) * 1) solid var(--rl-text-on-paper);
+  outline-offset: calc(var(--rl-u) * 3);
+}

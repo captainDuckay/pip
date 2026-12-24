@@ -1,0 +1,4 @@
+<button app-sticker [print]="_pip" [label]="_label()" [act]="_act()" (appTap)="_again()"></button>
+@if (_line(); as line) {
+  <p class="bubble" role="status"><rl-text [text]="line" fill /></p>
+}

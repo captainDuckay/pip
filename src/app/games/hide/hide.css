@@ -1,0 +1,13 @@
+.bucket {
+  transition:
+    left 420ms steps(16),
+    top 200ms steps(8);
+}
+
+/* The swap is the game itself, so it still moves when less motion is asked for:
+   in fewer steps, straight across. */
+@media (prefers-reduced-motion: reduce) {
+  .bucket {
+    transition: left 420ms steps(4);
+  }
+}

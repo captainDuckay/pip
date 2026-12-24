@@ -1,0 +1,31 @@
+<div class="space" [appFit]="_layouts()" #fit="appFit">
+  @let layout = fit.layout();
+  <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    @let canvas = _picture();
+    <app-cut-out
+      class="at"
+      role="img"
+      [attr.aria-label]="canvas.label"
+      [style.--x]="layout.places[0].x"
+      [style.--y]="layout.places[0].y"
+      [print]="canvas.print"
+      [colour]="canvas.colour"
+      [act]="canvas.act"
+    />
+    @for (pot of _pots(); track pot.colour) {
+      @let place = layout.places[$index + 1];
+      <button
+        app-sticker
+        class="at"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="_pot"
+        [colour]="pot.colour"
+        [label]="pot.label"
+        [act]="pot.act"
+        [disabled]="pot.isEmpty"
+        (appTap)="_pour(pot.colour)"
+      ></button>
+    }
+  </div>
+</div>

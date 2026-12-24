@@ -1,0 +1,50 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.screen {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: calc(var(--rl-u) * 4);
+  height: 100%;
+  padding: max(calc(var(--rl-u) * 5), env(safe-area-inset-top))
+    max(calc(var(--rl-u) * 6), env(safe-area-inset-right))
+    max(calc(var(--rl-u) * 5), env(safe-area-inset-bottom))
+    max(calc(var(--rl-u) * 6), env(safe-area-inset-left));
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--rl-u) * 6);
+  /* Three lines of text, so a longer line never moves the game below it. */
+  height: calc(var(--rl-u) * 46);
+}
+
+.top app-says {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Larger tiles where there is room. The attribute carries the pitch of the plane itself. */
+.screen,
+.top {
+  --rl-pitch: 3;
+}
+
+@media (max-width: 640px), (max-height: 520px) {
+  .screen,
+  .top {
+    --rl-pitch: 2;
+  }
+}
+
+/* A narrow screen breaks the longest lines once more. */
+@media (max-width: 640px) {
+  .top {
+    height: calc(var(--rl-u) * 56);
+  }
+}

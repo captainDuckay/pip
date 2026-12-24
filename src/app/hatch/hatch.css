@@ -1,0 +1,11 @@
+.stage {
+  position: relative;
+  display: grid;
+  min-height: 0;
+}
+
+.next {
+  position: absolute;
+  right: calc(var(--rl-u) * 8);
+  bottom: calc(var(--rl-u) * 8);
+}

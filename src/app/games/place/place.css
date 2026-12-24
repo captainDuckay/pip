@@ -1,0 +1,19 @@
+.piece {
+  cursor: grab;
+}
+
+.piece:disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* A piece brings its own paper, so its tiles have something to blend into up here. */
+.held {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+.held[aria-pressed='true'] {
+  outline: calc(var(--rl-u) * 1) solid var(--rl-text-on-paper);
+  outline-offset: calc(var(--rl-u) * 3);
+}

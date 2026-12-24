@@ -1,0 +1,36 @@
+<div class="space" [appFit]="_layouts" #fit="appFit">
+  @let layout = fit.layout();
+  <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    @if (_isOpen()) {
+      @let place = _insidePlace();
+      <button
+        app-sticker
+        class="at"
+        act="joy"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="inside()"
+        [label]="label()"
+        (appTap)="poked.emit()"
+      ></button>
+      <app-cut-out
+        class="at shell"
+        aria-hidden="true"
+        [style.--x]="_eggLeft"
+        [style.--y]="_eggTop"
+        [print]="_shell"
+      />
+    } @else {
+      <button
+        app-sticker
+        class="at"
+        [style.--x]="_eggLeft"
+        [style.--y]="_eggTop"
+        [print]="_egg()"
+        [label]="_eggLabel()"
+        [act]="_act()"
+        (appTap)="_tap()"
+      ></button>
+    }
+  </div>
+</div>

@@ -1,0 +1,11 @@
+/* A small child pinches, drags and holds. None of it should move the page. */
+:host {
+  position: fixed;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}

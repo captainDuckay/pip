@@ -1,0 +1,6 @@
+@if (_path(); as path) {
+  <svg class="paper" [attr.viewBox]="_box()" preserveAspectRatio="none" aria-hidden="true">
+    <path [attr.d]="path" />
+  </svg>
+}
+<rl-tiles [bitmap]="print().tiles" [elevation]="elevation()" />

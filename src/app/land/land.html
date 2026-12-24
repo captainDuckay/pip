@@ -1,0 +1,33 @@
+<rl-surface class="screen" [class]="land().dusk ? 'dusk' : 'sunny'" tone="pale" [hue]="land().hue">
+  <header class="top rl-plane">
+    <button
+      rl-icon-button
+      icon="home"
+      variant="outlined"
+      [label]="_labels().home"
+      (click)="left.emit()"
+    ></button>
+    <app-says />
+  </header>
+  <main class="space" [appFit]="_layouts" #fit="appFit">
+    @let layout = fit.layout();
+    <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+      <rl-tiles class="path" [bitmap]="layout.path" />
+      @for (stone of _stones(); track $index) {
+        @let place = layout.places[$index];
+        <button
+          app-sticker
+          class="at"
+          [class.locked]="stone.isLocked"
+          [style.--x]="place.x"
+          [style.--y]="place.y"
+          [print]="stone.print"
+          [label]="stone.label"
+          [act]="stone.act"
+          [attr.aria-disabled]="stone.isLocked"
+          (appTap)="_choose($index)"
+        ></button>
+      }
+    </div>
+  </main>
+</rl-surface>

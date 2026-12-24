@@ -1,0 +1,29 @@
+:host {
+  all: unset;
+  display: block;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.plane {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 6px;
+}
+
+.board {
+  display: block;
+}
+
+:host(:active) {
+  --rl-press: 1;
+}
+
+:host(:focus-visible) .plane {
+  outline: 4px solid var(--rl-text-on-paper);
+  outline-offset: -8px;
+}

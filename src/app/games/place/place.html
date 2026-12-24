@@ -1,0 +1,44 @@
+<div class="space" [appFit]="_layouts()" #fit="appFit">
+  @let layout = fit.layout();
+  <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    @for (spot of _spots(); track $index) {
+      @let place = _spotPlace(layout, $index);
+      <button
+        app-sticker
+        class="at"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="spot.print"
+        [colour]="spot.colour"
+        [bare]="spot.bare"
+        [label]="spot.label"
+        [act]="spot.act"
+        (appTap)="_tapSpot($index)"
+      ></button>
+    }
+    @for (piece of _pieces(); track $index) {
+      @let place = _piecePlace(layout, $index);
+      <button
+        app-sticker
+        class="at piece"
+        [class.travels]="!piece.isMoving"
+        [class.held]="piece.isHeld"
+        [class.waiting]="piece.isGone"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="piece.print"
+        [colour]="piece.colour"
+        [label]="piece.label"
+        [act]="piece.act"
+        [elevation]="piece.elevation"
+        [disabled]="piece.isSeated"
+        [attr.aria-pressed]="piece.isChosen"
+        (pointerdown)="_grab($event, $index)"
+        (pointermove)="_move($event)"
+        (pointerup)="_drop($event, layout)"
+        (pointercancel)="_letGo($event)"
+        (click)="_pick($event, $index)"
+      ></button>
+    }
+  </div>
+</div>

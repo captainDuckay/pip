@@ -1,0 +1,48 @@
+<div class="space" [appFit]="_layouts()" #fit="appFit">
+  @let layout = fit.layout();
+  <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    @for (thing of _scene(); track $index) {
+      @let place = layout.places[$index];
+      @if (thing.print; as print) {
+        <button
+          app-sticker
+          class="at"
+          [class.waiting]="_hidden()"
+          [style.--x]="place.x"
+          [style.--y]="place.y"
+          [print]="print"
+          [colour]="thing.colour"
+          [label]="thing.label"
+          [act]="thing.act"
+          (appTap)="_look($index)"
+        ></button>
+      } @else {
+        <app-cut-out
+          bare
+          class="at"
+          role="img"
+          [attr.aria-label]="thing.label"
+          [style.--x]="place.x"
+          [style.--y]="place.y"
+          [print]="_gap"
+        />
+      }
+    }
+    @for (option of _options(); track $index) {
+      @let place = layout.places[_scene().length + $index];
+      <button
+        app-sticker
+        class="at"
+        [class.waiting]="!_asking()"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="option.print"
+        [colour]="option.colour"
+        [label]="option.label"
+        [act]="option.act"
+        [disabled]="option.out"
+        (appTap)="_choose($index)"
+      ></button>
+    }
+  </div>
+</div>

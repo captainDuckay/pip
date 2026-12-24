@@ -1,0 +1,10 @@
+.path {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* An egg that is not open yet has the colour of the land instead of paper. */
+.locked {
+  --paint: var(--rl-paper-mid);
+}

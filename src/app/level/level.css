@@ -1,0 +1,20 @@
+.screen {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.game {
+  display: grid;
+  min-height: 0;
+}
+
+.steps {
+  --rl-pitch: 3;
+  display: grid;
+  justify-items: center;
+}
+
+@media (max-width: 640px), (max-height: 520px) {
+  .steps {
+    --rl-pitch: 2;
+  }
+}

@@ -1,0 +1,36 @@
+<div
+  class="space"
+  [appFit]="_layouts()"
+  #fit="appFit"
+  (pointerdown)="_press($event)"
+  (pointermove)="_drag($event)"
+  (pointerup)="_lift()"
+  (pointercancel)="_lift()"
+  (pointerleave)="_lift()"
+>
+  @let layout = fit.layout();
+  <div #board class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    <app-cut-out role="img" [attr.aria-label]="_progress()" [print]="_road()" />
+    @let goal = _goal();
+    <app-cut-out
+      class="at"
+      aria-hidden="true"
+      [style.--x]="goal.x"
+      [style.--y]="goal.y"
+      [print]="goal.print"
+      [act]="goal.act"
+    />
+    @let pip = _pip();
+    <button
+      app-sticker
+      class="at pip"
+      [style.--x]="pip.x"
+      [style.--y]="pip.y"
+      [print]="pip.print"
+      [label]="_labels().step"
+      [act]="pip.act"
+      [elevation]="2"
+      (click)="$event.detail || _walk()"
+    ></button>
+  </div>
+</div>

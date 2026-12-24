@@ -1,0 +1,14 @@
+<rl-surface class="screen dusk" tone="pale" [hue]="280">
+  <main class="space" [appFit]="_layouts">
+    <app-cut-out [print]="_pip" />
+  </main>
+  <footer class="waking rl-plane">
+    <p><rl-text [text]="_labels().sleeping" fill align="center" /></p>
+    <button
+      app-hold
+      [label]="_labels().wake"
+      [explanation]="_labels().hold"
+      (held)="woken.emit()"
+    ></button>
+  </footer>
+</rl-surface>

@@ -1,0 +1,5 @@
+<rl-surface class="screen sunny" tone="pale" [hue]="95">
+  <h1 class="rl-sr-only">Pip</h1>
+  <app-nest label="Pip" [inside]="_pip" (hatched)="_greet()" (poked)="started.emit()" />
+  <p class="line rl-plane" role="status"><rl-text [text]="_line()" fill align="center" /></p>
+</rl-surface>

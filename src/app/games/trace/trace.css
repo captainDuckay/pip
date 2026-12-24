@@ -1,0 +1,16 @@
+.space {
+  cursor: pointer;
+  touch-action: none;
+}
+
+.pip {
+  transition:
+    left 90ms steps(3),
+    top 90ms steps(3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pip {
+    transition: none;
+  }
+}

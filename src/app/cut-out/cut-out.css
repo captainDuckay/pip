@@ -1,0 +1,62 @@
+:host {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.paper {
+  position: absolute;
+  left: calc(var(--rl-u) * var(--paper-edge) * -1);
+  top: calc(var(--rl-u) * var(--paper-edge) * -1);
+  width: calc(100% + var(--rl-u) * var(--paper-edge) * 2);
+  height: calc(100% + var(--rl-u) * var(--paper-edge) * 2);
+  overflow: visible;
+  pointer-events: none;
+  shape-rendering: crispEdges;
+}
+
+.paper path {
+  fill: var(--paint, oklch(0.975 calc(var(--rl-chroma) * 0.18) var(--rl-hue)));
+  transition: fill 400ms;
+}
+
+/* Moves by top and left, a whole tile at a time: a transform would isolate
+   the tiles from the paper they are blended into. */
+:host([data-act='joy']) {
+  animation: joy 460ms steps(4, end) 2;
+}
+
+:host([data-act='no']) {
+  animation: no 420ms steps(2, end);
+}
+
+:host([data-act='hint']) {
+  animation: joy 700ms steps(4, end) infinite;
+}
+
+@keyframes joy {
+  50% {
+    top: calc(var(--rl-u) * -5);
+  }
+}
+
+@keyframes no {
+  20%,
+  60% {
+    left: calc(var(--rl-u) * -2);
+  }
+  40%,
+  80% {
+    left: calc(var(--rl-u) * 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host([data-act]) {
+    animation: none;
+  }
+  :host([data-act='hint']) {
+    outline: calc(var(--rl-u) * 1) solid var(--rl-text-on-paper);
+    outline-offset: calc(var(--rl-u) * 3);
+  }
+}

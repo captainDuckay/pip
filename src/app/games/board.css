@@ -1,0 +1,40 @@
+:host {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+.space {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+
+/* Everything on a board stands at its own place, counted in tiles. */
+.board {
+  position: relative;
+  width: calc(var(--rl-u) * var(--width));
+  height: calc(var(--rl-u) * var(--height));
+}
+
+.at {
+  position: absolute;
+  left: calc(var(--rl-u) * var(--x));
+  top: calc(var(--rl-u) * var(--y));
+}
+
+.waiting {
+  visibility: hidden;
+}
+
+.travels {
+  transition:
+    left 320ms steps(12),
+    top 320ms steps(12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .travels {
+    transition: none;
+  }
+}

@@ -1,0 +1,29 @@
+/* The lands run to the edges of the screen, so only the bar has space around it. */
+.screen {
+  gap: 0;
+  padding: 0;
+}
+
+.top {
+  padding: env(safe-area-inset-top) max(calc(var(--rl-u) * 6), env(safe-area-inset-right)) 0
+    max(calc(var(--rl-u) * 6), env(safe-area-inset-left));
+}
+
+.lands {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+@media (max-aspect-ratio: 1) {
+  .lands {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-aspect-ratio: 2) {
+  .lands {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

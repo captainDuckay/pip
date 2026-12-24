@@ -1,0 +1,46 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--rl-u) * 3);
+}
+
+/* Paper with corners cut in steps of a tile, and a tail towards Pip. */
+.bubble {
+  --t: calc(var(--rl-u) * 1);
+  flex: 0 1 calc(var(--rl-u) * 230);
+  min-width: 0;
+  margin: 0;
+  padding: calc(var(--t) * 4) calc(var(--t) * 6) calc(var(--t) * 4) calc(var(--t) * 11);
+  line-height: 0;
+  background: oklch(0.975 calc(var(--rl-chroma) * 0.18) var(--rl-hue));
+  clip-path: polygon(
+    calc(var(--t) * 6) 0,
+    calc(100% - var(--t) * 2) 0,
+    calc(100% - var(--t) * 2) var(--t),
+    calc(100% - var(--t)) var(--t),
+    calc(100% - var(--t)) calc(var(--t) * 2),
+    100% calc(var(--t) * 2),
+    100% calc(100% - var(--t) * 2),
+    calc(100% - var(--t)) calc(100% - var(--t) * 2),
+    calc(100% - var(--t)) calc(100% - var(--t)),
+    calc(100% - var(--t) * 2) calc(100% - var(--t)),
+    calc(100% - var(--t) * 2) 100%,
+    calc(var(--t) * 6) 100%,
+    calc(var(--t) * 6) calc(100% - var(--t)),
+    calc(var(--t) * 5) calc(100% - var(--t)),
+    calc(var(--t) * 5) calc(100% - var(--t) * 2),
+    calc(var(--t) * 4) calc(100% - var(--t) * 2),
+    calc(var(--t) * 4) calc(50% + var(--t) * 3),
+    calc(var(--t) * 2) calc(50% + var(--t) * 3),
+    calc(var(--t) * 2) calc(50% + var(--t) * 2),
+    0 calc(50% + var(--t) * 2),
+    0 calc(50% + var(--t)),
+    calc(var(--t) * 2) calc(50% + var(--t)),
+    calc(var(--t) * 2) calc(50% - var(--t)),
+    calc(var(--t) * 4) calc(50% - var(--t)),
+    calc(var(--t) * 4) calc(var(--t) * 2),
+    calc(var(--t) * 5) calc(var(--t) * 2),
+    calc(var(--t) * 5) var(--t),
+    calc(var(--t) * 6) var(--t)
+  );
+}

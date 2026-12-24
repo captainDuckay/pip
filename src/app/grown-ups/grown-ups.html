@@ -1,0 +1,87 @@
+<rl-surface class="sunny" tone="pale" contrast="high" [hue]="95">
+  <dialog rl-dialog [title]="_labels().grownUps" [width]="260" [(open)]="open">
+    <div class="choices">
+      <rl-text [text]="_labels().about" fill />
+
+      <div class="choice">
+        <rl-text [text]="_labels().language" />
+        <rl-segmented
+          [label]="_labels().language"
+          [options]="_languages"
+          [value]="_keepsake().language"
+          (valueChange)="_speak($event)"
+        />
+      </div>
+      <label
+        rl-switch
+        [label]="_labels().voice"
+        [checked]="_keepsake().voice"
+        (checkedChange)="_useVoice($event)"
+      ></label>
+      @if (!_hasVoice()) {
+        <rl-text [text]="_labels().noVoice" secondary fill />
+      }
+      <label
+        rl-switch
+        [label]="_labels().sounds"
+        [checked]="_keepsake().sounds"
+        (checkedChange)="_useSounds($event)"
+      ></label>
+      <label
+        rl-switch
+        [label]="_labels().openAll"
+        [checked]="_keepsake().openAll"
+        (checkedChange)="_openAll($event)"
+      ></label>
+      <div class="nap">
+        <rl-text [text]="_labels().nap" />
+        <rl-radio-group
+          [label]="_labels().nap"
+          [options]="_naps()"
+          [value]="_nap()"
+          (valueChange)="_napAfter($event)"
+        />
+      </div>
+
+      <dl class="lands">
+        @for (land of _lands(); track land.key) {
+          <div class="land">
+            <dt><rl-text [text]="land.name" /></dt>
+            <dd><rl-text [text]="land.trains" secondary /></dd>
+          </div>
+        }
+      </dl>
+
+      <div class="choice">
+        <rl-text [text]="_done()" />
+        @if (_isForgetting()) {
+          <div class="sure" role="group" [attr.aria-label]="_labels().forgetSure">
+            <rl-text [text]="_labels().forgetSure" />
+            <button
+              rl-button
+              variant="text"
+              [label]="_labels().keep"
+              (click)="_isForgetting.set(false)"
+            ></button>
+            <button
+              rl-button
+              variant="filled"
+              [label]="_labels().forget"
+              (click)="_forget()"
+            ></button>
+          </div>
+        } @else {
+          <button rl-button [label]="_labels().forget" (click)="_isForgetting.set(true)"></button>
+        }
+      </div>
+    </div>
+    <div rl-dialog-actions>
+      <button
+        rl-button
+        variant="filled"
+        [label]="_labels().close"
+        (click)="open.set(false)"
+      ></button>
+    </div>
+  </dialog>
+</rl-surface>

@@ -1,0 +1,29 @@
+<rl-surface class="plane" [class]="land().dusk ? 'dusk' : 'sunny'" tone="pale" [hue]="land().hue">
+  <span class="space" [appFit]="_layouts()" [largest]="5" #fit="appFit">
+    @let layout = fit.layout();
+    <span class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+      @let places = layout.places;
+      <app-cut-out
+        class="at"
+        [style.--x]="places[0].x"
+        [style.--y]="places[0].y"
+        [print]="_cover()"
+      />
+      <rl-tiles class="at" [style.--x]="places[1].x" [style.--y]="places[1].y" [bitmap]="_name()" />
+      <rl-tiles
+        class="at"
+        [style.--x]="places[2].x"
+        [style.--y]="places[2].y"
+        [bitmap]="_tally()"
+      />
+      @for (friend of _friends(); track $index) {
+        <app-cut-out
+          class="at"
+          [style.--x]="places[3 + $index].x"
+          [style.--y]="places[3 + $index].y"
+          [print]="friend"
+        />
+      }
+    </span>
+  </span>
+</rl-surface>

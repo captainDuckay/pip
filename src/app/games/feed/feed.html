@@ -1,0 +1,53 @@
+<div class="space" [appFit]="_layouts()" #fit="appFit">
+  @let layout = fit.layout();
+  <div class="board" [style.--width]="layout.width" [style.--height]="layout.height">
+    @let friend = _friend();
+    <app-cut-out
+      class="at"
+      role="img"
+      [attr.aria-label]="friend.label"
+      [style.--x]="layout.places[0].x"
+      [style.--y]="layout.places[0].y"
+      [print]="friend.print"
+      [act]="friend.act"
+    />
+    <app-cut-out
+      class="at"
+      role="img"
+      [attr.aria-label]="_wish().label"
+      [style.--x]="layout.places[1].x"
+      [style.--y]="layout.places[1].y"
+      [print]="_wish().print"
+    />
+    @for (food of _foods(); track $index) {
+      @let place = _foodPlace(layout, $index);
+      <button
+        app-sticker
+        class="at travels"
+        [class.waiting]="food.isEaten"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="food.print"
+        [label]="food.label"
+        [act]="food.act"
+        [disabled]="food.isGiven"
+        (appTap)="_give($index)"
+      ></button>
+    }
+    @if (!round().guided) {
+      @let place = _tickPlace(layout);
+      <button
+        app-sticker
+        class="at"
+        [style.--x]="place.x"
+        [style.--y]="place.y"
+        [print]="_tick"
+        [colour]="_canFinish() ? 'green' : undefined"
+        [label]="_labels().done"
+        [act]="_tickAct()"
+        [disabled]="!_canFinish()"
+        (appTap)="_finish()"
+      ></button>
+    }
+  </div>
+</div>

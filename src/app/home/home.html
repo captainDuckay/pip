@@ -1,0 +1,16 @@
+<rl-surface class="screen sunny" tone="pale" [hue]="95">
+  <header class="top rl-plane">
+    <app-says />
+    <button
+      app-hold
+      [label]="_labels().grownUps"
+      [explanation]="_labels().hold"
+      (held)="grownUps.emit()"
+    ></button>
+  </header>
+  <main class="lands">
+    @for (land of _lands; track land.name) {
+      <button app-land-patch [land]="land" (appTap)="chosen.emit(land)"></button>
+    }
+  </main>
+</rl-surface>
